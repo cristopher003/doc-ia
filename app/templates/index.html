@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>doc-ia - Generador de Manuales</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>doc-ia</h1>
+            <p class="subtitle">Genera manuales de usuario grabando tu navegación</p>
+        </header>
+
+        <!-- PHASE 1: Configuration -->
+        <div id="configSection">
+            <form id="configForm">
+                <div class="form-group">
+                    <label for="url">URL de la página a documentar *</label>
+                    <input type="url" id="url" placeholder="https://ejemplo.com/app/pagina" required>
+                </div>
+
+                <details class="auth-section">
+                    <summary>Configuración de autenticación (opcional)</summary>
+                    <div class="auth-fields">
+                        <div class="form-group">
+                            <label for="login_url">URL de login</label>
+                            <input type="url" id="login_url" placeholder="https://ejemplo.com/login">
+                        </div>
+                        <div class="form-group">
+                            <label for="username_selector">Selector CSS del campo usuario</label>
+                            <input type="text" id="username_selector" placeholder="input#username">
+                        </div>
+                        <div class="form-group">
+                            <label for="password_selector">Selector CSS del campo contraseña</label>
+                            <input type="text" id="password_selector" placeholder="input[type='password']">
+                        </div>
+                        <div class="form-group">
+                            <label for="submit_selector">Selector CSS del botón submit</label>
+                            <input type="text" id="submit_selector" placeholder="button[type='submit']">
+                        </div>
+                        <div class="form-group">
+                            <label for="auth_username">Usuario</label>
+                            <input type="text" id="auth_username">
+                        </div>
+                        <div class="form-group">
+                            <label for="auth_password">Contraseña</label>
+                            <input type="password" id="auth_password">
+                        </div>
+                    </div>
+                </details>
+
+                <button type="submit" id="startBtn">Iniciar Grabación</button>
+            </form>
+
+            <div class="tools-bar">
+                <button id="debugAiBtn" class="tool-btn">Probar conexión IA</button>
+                <button id="showRecordingsBtn" class="tool-btn">Reevaluar grabaciones</button>
+            </div>
+
+            <!-- Debug AI result -->
+            <div id="debugResult" class="hidden">
+                <div class="debug-card">
+                    <h3>Debug IA</h3>
+                    <pre id="debugOutput"></pre>
+                </div>
+            </div>
+
+            <!-- Recordings list for re-evaluation -->
+            <div id="recordingsListSection" class="hidden">
+                <div class="recordings-card">
+                    <h3>Grabaciones anteriores</h3>
+                    <div id="recordingsList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 2: Recording -->
+        <div id="recordingSection" class="hidden">
+            <div class="recording-card">
+                <div class="recording-indicator">
+                    <span class="rec-dot"></span>
+                    <span>GRABANDO</span>
+                </div>
+                <p class="recording-info">
+                    Navega en el navegador que se abrió. Cada acción se captura automáticamente.
+                </p>
+                <div class="capture-counter">
+                    <span id="captureCount">0</span> capturas tomadas
+                </div>
+                <div class="recording-buttons">
+                    <button id="captureBtn" class="capture-btn">Captura Manual</button>
+                    <button id="stopBtn" class="stop-btn">Detener Grabación</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 3: Generate -->
+        <div id="generateSection" class="hidden">
+            <div class="generate-card">
+                <h2>Grabación completada</h2>
+                <p><span id="totalCaptures">0</span> capturas listas para analizar</p>
+
+                <div class="form-group">
+                    <label for="manual_title">Título del manual</label>
+                    <input type="text" id="manual_title" value="Manual de Usuario">
+                </div>
+                <div class="form-group">
+                    <label for="export_format">Formato</label>
+                    <select id="export_format">
+                        <option value="pdf">PDF</option>
+                        <option value="html">HTML</option>
+                    </select>
+                </div>
+                <button id="generateBtn">Generar Manual con IA</button>
+            </div>
+        </div>
+
+        <!-- PHASE 4: Progress -->
+        <div id="progressSection" class="hidden">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <div class="spinner"></div>
+                    <span id="statusText">Analizando...</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHASE 5: Result -->
+        <div id="resultSection" class="hidden">
+            <div class="result-card">
+                <h2>Manual generado</h2>
+                <a id="downloadLink" href="#" class="download-btn">Descargar Manual</a>
+                <button id="newRecordingBtn" class="secondary-btn">Nueva Grabación</button>
+            </div>
+        </div>
+
+        <!-- Error -->
+        <div id="errorSection" class="hidden">
+            <div class="error-card">
+                <h2>Error</h2>
+                <p id="errorText"></p>
+                <button id="retryBtn" class="secondary-btn">Intentar de nuevo</button>
+            </div>
+        </div>
+
+        <!-- Activity Log -->
+        <div id="logContainer" class="log-container"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

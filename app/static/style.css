@@ -1,0 +1,429 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    font-size: 2rem;
+    color: #1a1a2e;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 4px;
+}
+
+/* Forms */
+form, .recording-card, .generate-card, .progress-card, .result-card, .error-card {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+}
+
+input[type="url"],
+input[type="text"],
+input[type="password"],
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #4a6cf7;
+}
+
+.auth-section {
+    margin: 16px 0;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.auth-section summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.auth-fields {
+    margin-top: 12px;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+}
+
+#startBtn, #generateBtn {
+    background: #4a6cf7;
+    color: #fff;
+}
+
+#startBtn:hover, #generateBtn:hover {
+    background: #3a5ce5;
+}
+
+button:disabled {
+    background: #a0b0e0;
+    cursor: not-allowed;
+}
+
+.stop-btn {
+    background: #e74c3c;
+    color: #fff;
+}
+
+.stop-btn:hover {
+    background: #c0392b;
+}
+
+.secondary-btn {
+    background: #eee;
+    color: #333;
+}
+
+.secondary-btn:hover {
+    background: #ddd;
+}
+
+.download-btn {
+    display: inline-block;
+    padding: 12px 32px;
+    background: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.download-btn:hover {
+    background: #219a52;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Recording */
+.recording-card {
+    text-align: center;
+}
+
+.recording-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #e74c3c;
+    margin-bottom: 12px;
+}
+
+.rec-dot {
+    width: 14px;
+    height: 14px;
+    background: #e74c3c;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.recording-info {
+    color: #666;
+    margin-bottom: 16px;
+}
+
+.capture-counter {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 16px 0;
+}
+
+/* Generate */
+.generate-card {
+    text-align: center;
+}
+
+.generate-card h2 {
+    color: #27ae60;
+    margin-bottom: 8px;
+}
+
+.generate-card p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.generate-card .form-group {
+    text-align: left;
+}
+
+/* Progress */
+.progress-card {
+    padding: 24px;
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid #e8e8e8;
+    border-top-color: #4a6cf7;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.progress-bar {
+    height: 6px;
+    background: #e8e8e8;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4a6cf7;
+    border-radius: 3px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Result */
+.result-card {
+    text-align: center;
+}
+
+.result-card h2 {
+    color: #27ae60;
+    margin-bottom: 16px;
+}
+
+.result-card .secondary-btn {
+    margin-top: 12px;
+}
+
+/* Error */
+.error-card {
+    background: #fff0f0;
+    border: 1px solid #ffcdd2;
+}
+
+.error-card h2 {
+    color: #e74c3c;
+    margin-bottom: 8px;
+}
+
+.error-card .secondary-btn {
+    margin-top: 12px;
+}
+
+/* Activity Log */
+.log-container {
+    margin-top: 24px;
+    max-height: 200px;
+    overflow-y: auto;
+    background: #1a1a2e;
+    border-radius: 8px;
+    padding: 12px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82em;
+}
+
+.log-entry {
+    color: #b0bec5;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.log-time {
+    color: #4a6cf7;
+    margin-right: 8px;
+}
+
+/* Recording buttons */
+.recording-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.capture-btn {
+    padding: 10px 24px;
+    background: #4a6cf7;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.capture-btn:hover {
+    background: #3a5ce5;
+}
+
+.capture-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Tools bar */
+.tools-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.tool-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background: #e4e4e4;
+    border-color: #ccc;
+    color: #333;
+}
+
+/* Debug card */
+.debug-card {
+    background: #1a1a2e;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.debug-card h3 {
+    color: #4a6cf7;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.debug-card pre {
+    color: #b0bec5;
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Recordings list */
+.recordings-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.recordings-card h3 {
+    font-size: 0.95rem;
+    color: #1a1a2e;
+    margin-bottom: 12px;
+}
+
+.recording-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.recording-item:last-child {
+    border-bottom: none;
+}
+
+.recording-item .recording-info {
+    font-size: 0.85rem;
+    color: #555;
+    font-family: 'Courier New', monospace;
+}
+
+.recording-item .tool-btn {
+    flex: none;
+    width: auto;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    background: #4a6cf7;
+    color: #fff;
+    border: none;
+}
+
+.recording-item .tool-btn:hover {
+    background: #3a5ce5;
+    color: #fff;
+}

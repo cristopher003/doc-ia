@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+output/*.pdf
+output/*.html
+!output/.gitkeep
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+
+
+output

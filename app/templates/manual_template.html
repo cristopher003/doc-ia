@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .cover {
+            text-align: center;
+            padding: 80px 20px;
+            page-break-after: always;
+        }
+        .cover h1 {
+            font-size: 2.5em;
+            color: #1a1a2e;
+            margin-bottom: 16px;
+        }
+        .cover .date {
+            color: #888;
+            font-size: 1.1em;
+        }
+        .page-section {
+            page-break-before: always;
+            margin-bottom: 40px;
+        }
+        .page-section:first-of-type {
+            page-break-before: auto;
+        }
+        h2 {
+            color: #1a1a2e;
+            border-bottom: 2px solid #4a6cf7;
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+        .step-number {
+            display: inline-block;
+            background: #4a6cf7;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 0.85em;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+        .description {
+            font-size: 1.05em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+        .screenshot {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 16px 0;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 8px;
+        }
+        ul, ol {
+            padding-left: 24px;
+            margin-bottom: 16px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .tip {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 0 4px 4px 0;
+        }
+        .tip strong {
+            color: #f57f17;
+        }
+        .url-ref {
+            font-size: 0.85em;
+            color: #888;
+            word-break: break-all;
+        }
+        .footer {
+            text-align: center;
+            color: #aaa;
+            font-size: 0.8em;
+            margin-top: 40px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="cover">
+        <h1>{{ title }}</h1>
+        <p class="date">Generado automáticamente con doc-ia</p>
+    </div>
+
+    {% for page in pages %}
+    <div class="page-section">
+        <h2><span class="step-number">{{ loop.index }}</span> {{ page.page_title or "Paso " ~ loop.index }}</h2>
+        <p class="url-ref">{{ page.url }}</p>
+
+        {% if page.description %}
+        <p class="description">{{ page.description }}</p>
+        {% endif %}
+
+        {% if page.image_b64 %}
+        <img class="screenshot" src="data:image/png;base64,{{ page.image_b64 }}" alt="Captura de {{ page.page_title }}">
+        {% endif %}
+
+        {% if page.instructions %}
+        <h3>Instrucciones</h3>
+        <ol>
+            {% for step in page.instructions %}
+            <li>{{ step }}</li>
+            {% endfor %}
+        </ol>
+        {% endif %}
+
+        {% if page.tips %}
+        {% for tip in page.tips %}
+        <div class="tip">
+            <strong>Consejo:</strong> {{ tip }}
+        </div>
+        {% endfor %}
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="footer">
+        Documento generado con doc-ia
+    </div>
+</body>
+</html>
